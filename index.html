@@ -355,6 +355,7 @@
 
   <script src="app.js"></script>
   <script src="stage2.js"></script>
+  <script src="stage3.js"></script>
   <script>
     (() => {
       const splash = document.getElementById('splash');
@@ -379,7 +380,6 @@
         }, wait);
       };
 
-      // Если загрузка реально затянулась, показываем мягкий статус.
       setTimeout(() => {
         if (!ready && splashText) splashText.textContent = messages[1];
       }, 700);
@@ -387,7 +387,6 @@
       if (document.readyState === 'complete') finish();
       else window.addEventListener('load', finish, {once:true});
 
-      // Не блокируем приложение даже при проблеме стороннего ресурса.
       setTimeout(finish, 1800);
     })();
   </script>
